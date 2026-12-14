@@ -9,17 +9,15 @@ function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center">
-        <div className="text-center flex flex-col items-center space-y-2">
-          <div className="w-48 h-48">
-            <DotLottieReact
-              src="/lottiefile/Horse%20Run.lottie"
-              loop
-              autoplay
-            />
-          </div>
-          <p className="text-slate-300 text-sm tracking-wide">Loading...</p>
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex flex-col items-center justify-center">
+        <div className="w-48 h-48 brightness-0 invert">
+          <DotLottieReact
+            src="/lottiefile/Horse%20Run.lottie"
+            loop
+            autoplay
+          />
         </div>
+        <p className="text-white text-sm tracking-wide">Loading...</p>
       </div>
     );
   }
