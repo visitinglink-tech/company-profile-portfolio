@@ -703,7 +703,7 @@ function BookReelItem({
               delay: 0.15,
               ease: [0.25, 0.46, 0.45, 0.94], // Custom easing for smoother animation
             }}
-            className="w-[80%] flex justify-center items-center"
+            className="w-[70%] flex justify-center items-center"
             style={{
               willChange: "transform, opacity",
               backfaceVisibility: "hidden",

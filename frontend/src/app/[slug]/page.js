@@ -448,7 +448,7 @@ function SingleBookView() {
       style={{ WebkitTouchCallout: "none", userSelect: "none" }}
     >
       <section
-        className={`h-screen w-full flex flex-col ${
+        className={`h-[100dvh] w-full flex flex-col ${
           isMobile ? "justify-start pt-4" : "justify-center"
         } items-center relative`}
         style={{
@@ -457,13 +457,36 @@ function SingleBookView() {
           WebkitBackfaceVisibility: "hidden",
         }}
       >
-        {/* Book Title Display */}
+        {/* Company logo (uploaded from admin): top-left, centred on phone */}
+        {book.logo && (
+          <img
+            src={book.logo}
+            alt={`${book.title} logo`}
+            className={`absolute z-50 w-auto object-contain pointer-events-none ${
+              isMobile
+                ? "top-6 left-1/2 -translate-x-1/2 h-12 max-w-[60%]"
+                : "top-6 left-8 h-16 max-w-[220px]"
+            }`}
+          />
+        )}
 
+        {/* Credit: top-right on desktop, bottom-centre on phone */}
         <div
-          className={`relative w-full ${
-            isMobile ? "h-[85vh] mt-16" : "h-[80vh] mt-8"
-          } flex justify-center items-center`}
+          className={`absolute z-20 flex items-center gap-1.5 pointer-events-none ${
+            isMobile ? "bottom-3 inset-x-0 justify-center" : "top-6 right-6"
+          }`}
         >
+          <span className="text-sm tracking-widest text-zinc-500">
+            Created by
+          </span>
+          <img
+            src="/visitinglink-logo-black.png"
+            alt="VisitingLink"
+            className="h-6 w-auto object-contain -ml-3"
+          />
+        </div>
+
+        <div className="relative w-full h-full flex justify-center items-center">
           {!isMobile ? (
             <motion.div
               animate={{
@@ -530,7 +553,8 @@ function SingleBookView() {
                 delay: 0.15,
                 ease: [0.25, 0.46, 0.45, 0.94],
               }}
-              className="w-[80%] flex justify-center items-center"
+              // 👇 PHONE BOOK SIZE: yahan se chhota/bada karo (w-[80%] = ScrollLibrary jitna)
+              className="w-[70%] flex justify-center items-center"
               style={{
                 willChange: "transform, opacity",
                 backfaceVisibility: "hidden",
