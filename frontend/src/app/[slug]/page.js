@@ -564,8 +564,8 @@ function SingleBookView() {
               <HTMLFlipBook
                 ref={flipBookRef}
                 onInit={handleInit}
-                width={350}
-                height={500}
+                width={300}
+                height={450}
                 size="fixed"
                 showCover={false}
                 usePortrait={true}
