@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --background: #09090b;
+  --foreground: #ffffff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+}
+
+.page {
+  background: #fff;
+  overflow: hidden;
+  box-shadow: inset 3px 0 10px rgba(0,0,0,0.1);
+}
+
+/* Page flip shadow customization */
+.stf__block {
+  background-color: transparent !important;
+}
+
+/* Book opening shadow */
+.flipbook-container {
+  perspective: 2000px;
+}
+
+/* ===== react-pageflip BLEED FIX ===== */
+/* ==============================
+   react-pageflip BLEED FIX
+============================== */
+
+/* Page wrapper */
+.stf__item {
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+.stf__item.--back {
+  background: transparent !important;
+}
+
+/* Inner page isolation */
+.stf__item > div {
+  isolation: isolate;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Images hard clip */
+.stf__item img {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  clip-path: inset(0);
+}
+
+@media print {
+  body * { display: none !important; }
+}
