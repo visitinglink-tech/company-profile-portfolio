@@ -993,9 +993,9 @@ export default function AdminPanel() {
                         qrLoadingId === String(project.id || project._id) ||
                         String(project.id || "").startsWith("temp-")
                       }
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg transition-colors font-medium text-sm disabled:opacity-50"
+                      className="flex-1 flex items-center text-nowrap justify-center gap-2 px-3 py-2 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg transition-colors font-medium text-sm disabled:opacity-50"
                     >
-                      <QrCode className="w-4 h-4" />
+                      {/* <QrCode className="w-4 h-4" /> */}
                       {qrLoadingId === String(project.id || project._id)
                         ? "…"
                         : "QR Code"}

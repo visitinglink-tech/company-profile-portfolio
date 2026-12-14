@@ -523,7 +523,7 @@ function BookReelItem({
     return (
       <section
         id={`reel-${index}`}
-        className="h-[100dvh] w-full snap-start flex items-center justify-center"
+        className="h-[100dvh] w-full snap-start flex flex-col justify-center items-center relative"
       >
         <div className="text-center">
           {hasFailed ? (
@@ -606,7 +606,7 @@ function BookReelItem({
           alt={`${book.title} logo`}
           className={`absolute z-50 w-auto object-contain pointer-events-none ${
             isMobile
-              ? "top-4 left-1/2 -translate-x-1/2 h-12 max-w-[60%]"
+              ? "top-6 left-1/2 -translate-x-1/2 h-12 max-w-[60%]"
               : "top-6 left-8 h-16 max-w-[220px]"
           }`}
         />
@@ -615,7 +615,7 @@ function BookReelItem({
       {/* Credit: bottom-right, centred on phone */}
       <div
         className={`absolute z-20 flex items-center gap-1.5 pointer-events-none ${
-          isMobile ? "bottom-3 inset-x-0 justify-center" : "bottom-4 right-6"
+          isMobile ? "bottom-3 inset-x-0 justify-center" : "top-6 right-6"
         }`}
       >
         <span className="text-sm tracking-widest text-zinc-500">
@@ -628,11 +628,7 @@ function BookReelItem({
         />
       </div>
 
-      <div
-        className={`relative w-full ${
-          isMobile ? "h-[85vh] mt-16" : "h-[70vh] mt-24"
-        } flex justify-center items-center`}
-      >
+     <div className="relative w-full h-full flex justify-center items-center">
         {!isMobile ? (
           <motion.div
             animate={{
