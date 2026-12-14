@@ -11,7 +11,6 @@ import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter, useSearchParams, useParams } from "next/navigation";
 import { getProjects, getProjectById } from "../services/api";
-import LottieLoader from "./LottieLoader";
 
 const HTMLFlipBook = dynamic(() => import("react-pageflip"), {
   ssr: false,
@@ -132,7 +131,7 @@ const Page = React.forwardRef(({ image, number }, ref) => {
 
       {/* Bookmark overlay */}
       <div
-        className="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-50"
+        className="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-20"
         style={{
           backgroundImage: `url("/bookmark.png")`,
           backgroundSize: "cover",
@@ -515,7 +514,7 @@ function BookReelItem({
   // Not allowed to load yet (too far down the list)
   if (!shouldLoad)
     return (
-      <section id={`reel-${index}`} className="h-screen w-full snap-start" />
+      <section id={`reel-${index}`} className="h-[100dvh] w-full snap-start" />
     );
 
   // First batch not ready yet -> placeholder
@@ -524,12 +523,9 @@ function BookReelItem({
     return (
       <section
         id={`reel-${index}`}
-        className="h-screen w-full snap-start flex items-center justify-center"
+        className="h-[100dvh] w-full snap-start flex items-center justify-center"
       >
         <div className="text-center">
-          <h2 className="text-2xl font-semibold uppercase tracking-tighter text-zinc-900">
-            {book.title}
-          </h2>
           {hasFailed ? (
             <button
               onClick={onRetry}
@@ -594,7 +590,7 @@ function BookReelItem({
   return (
     <section
       id={`reel-${index}`}
-      className={`h-screen w-full snap-start flex flex-col ${
+      className={`h-[100dvh] w-full snap-start flex flex-col ${
         isMobile ? "justify-start pt-4" : "justify-center"
       } items-center relative`}
       style={{
@@ -603,36 +599,34 @@ function BookReelItem({
         WebkitBackfaceVisibility: "hidden",
       }}
     >
-      {/* Book Title Display */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          delay: isMobile ? 0.2 : 0.3,
-          duration: isMobile ? 0.4 : 0.5,
-          ease: [0.25, 0.46, 0.45, 0.94],
-        }}
-        className={`absolute ${
-          isMobile ? "top-6" : "top-12"
-        } left-1/2 -translate-x-1/2 z-0 px-4`}
-        style={{
-          willChange: "opacity, transform",
-          backfaceVisibility: "hidden",
-          WebkitBackfaceVisibility: "hidden",
-        }}
-      >
-        <h2
-          className={`${
-            isMobile ? "text-2xl" : "text-2xl md:text-3xl"
-          } font-semibold text-nowrap uppercase tracking-tighter text-zinc-900 text-center`}
-        >
-          {book.title}
-        </h2>
-        <div
-          className="h-1 bg-red-600 md:mt-2 mx-auto"
-          style={{ width: isMobile ? "80%" : "100%" }}
+      {/* Company logo (uploaded from admin): top-left, centred on phone */}
+      {book.logo && (
+        <img
+          src={book.logo}
+          alt={`${book.title} logo`}
+          className={`absolute z-50 w-auto object-contain pointer-events-none ${
+            isMobile
+              ? "top-4 left-1/2 -translate-x-1/2 h-12 max-w-[60%]"
+              : "top-6 left-8 h-16 max-w-[220px]"
+          }`}
         />
-      </motion.div>
+      )}
+
+      {/* Credit: bottom-right, centred on phone */}
+      <div
+        className={`absolute z-20 flex items-center gap-1.5 pointer-events-none ${
+          isMobile ? "bottom-3 inset-x-0 justify-center" : "bottom-4 right-6"
+        }`}
+      >
+        <span className="text-sm tracking-widest text-zinc-500">
+          Created by
+        </span>
+        <img
+          src="/visitinglink-logo-black.png"
+          alt="VisitingLink"
+          className="h-6 w-auto object-contain -ml-3"
+        />
+      </div>
 
       <div
         className={`relative w-full ${
@@ -834,6 +828,7 @@ function LibraryContent() {
           "category",
           "slug",
           "_id",
+          "logo",
         ]);
 
         if (!Array.isArray(projects)) {
@@ -848,6 +843,7 @@ function LibraryContent() {
           title: project.title || "Untitled",
           category: project.category || "Uncategorized",
           cover: project.cover || "",
+          logo: project.logo || "",
           pages: [], // Pages are loaded lazily (see fetchPagesFor)
         }));
 
@@ -883,6 +879,7 @@ function LibraryContent() {
                     title: fullBook.title || b.title,
                     category: fullBook.category || b.category,
                     cover: fullBook.cover || b.cover,
+                    logo: fullBook.logo || b.logo,
                   }
                 : b,
             ),
@@ -1014,7 +1011,7 @@ function LibraryContent() {
 
   if (error) {
     return (
-      <div className="relative h-screen w-full bg-white flex items-center justify-center">
+      <div className="relative h-[100dvh] w-full bg-white flex items-center justify-center">
         <div className="text-center">
           <p className="text-red-600 mb-4">{error}</p>
           <button
@@ -1030,7 +1027,7 @@ function LibraryContent() {
 
   return (
     <div
-      className="relative h-screen w-full bg-white overflow-hidden select-none"
+      className="relative h-[100dvh] w-full bg-white overflow-hidden select-none"
       style={{ WebkitTouchCallout: "none", userSelect: "none" }}
     >
       <AnimatePresence>
@@ -1047,14 +1044,13 @@ function LibraryContent() {
             </div>
 
             <div className="relative z-10 flex flex-col items-center">
-              <LottieLoader className="w-44 h-44 mb-2" invert />
-              <motion.h2
-                animate={{ opacity: [0.3, 1, 0.3] }}
+              <motion.img
+                src="/visitinglink-logo-black.png"
+                alt="Visitinglink"
+                animate={{ opacity: [0.35, 1, 0.35] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
-                className="text-4xl font-black uppercase tracking-tighter text-white"
-              >
-                VISITING <span className="text-red-600">LINK.</span>
-              </motion.h2>
+                className="h-10 md:h-12 w-auto object-contain brightness-0 invert mb-2"
+              />
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: "100%" }}
@@ -1075,8 +1071,7 @@ function LibraryContent() {
 
       <div
         onScroll={handleScroll}
-        className={`h-screen w-full overflow-y-scroll overflow-x-hidden snap-y snap-mandatory bg-white ${
-          isMobile ? "overscroll-none" : ""
+        className={`h-[100dvh] w-full overflow-y-scroll overflow-x-hidden snap-y snap-mandatory bg-gradient-to-b from-white via-gray-100 to-gray-300 ${          isMobile ? "overscroll-none" : ""
         }`}
       >
         {mounted &&
@@ -1115,7 +1110,7 @@ function LibraryContent() {
 
 export default function ScrollLibrary() {
   return (
-    <Suspense fallback={<div className="h-screen w-full bg-black" />}>
+    <Suspense fallback={<div className="h-[100dvh] w-full bg-black" />}>
       <LibraryContent />
     </Suspense>
   );

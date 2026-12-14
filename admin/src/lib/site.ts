@@ -1,6 +1,6 @@
 /** Public reader site (Next.js on Vercel) — QR codes and shared links must use this origin */
 export const PUBLIC_BOOK_SITE_URL = (
-  import.meta.env.VITE_PUBLIC_BOOK_URL || 'https://social-offer.vercel.app'
+  import.meta.env.VITE_PUBLIC_BOOK_URL || 'https://visitinglink.shop'
 ).replace(/\/$/, '');
 
 export function publicBookUrl(project: {

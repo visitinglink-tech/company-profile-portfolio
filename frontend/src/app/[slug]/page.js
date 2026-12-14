@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter, useParams } from "next/navigation";
 import { getProjectById } from "../../services/api";
-import LottieLoader from "../../components/LottieLoader";
 
 const HTMLFlipBook = dynamic(() => import("react-pageflip"), {
   ssr: false,
@@ -48,7 +47,7 @@ const Page = React.forwardRef(({ image, number }, ref) => {
 
       {/* Bookmark overlay */}
       <div
-        className="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-30"
+        className="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-20"
         style={{
           backgroundImage: `url("/bookmark.png")`,
           backgroundSize: "cover",
@@ -401,14 +400,13 @@ function SingleBookView() {
           </div>
 
           <div className="relative z-10 flex flex-col items-center">
-            <LottieLoader className="w-44 h-44 mb-2" invert />
-            <motion.h2
-              animate={{ opacity: [0.3, 1, 0.3] }}
+            <motion.img
+              src="/visitinglink-logo-black.png"
+              alt="Visitinglink"
+              animate={{ opacity: [0.35, 1, 0.35] }}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="text-4xl font-black uppercase tracking-tighter text-white"
-            >
-              VISITING <span className="text-red-600">LINK.</span>
-            </motion.h2>
+              className="h-10 md:h-12 w-auto object-contain brightness-0 invert mb-2"
+            />
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: "100%" }}

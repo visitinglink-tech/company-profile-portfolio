@@ -208,7 +208,7 @@ const BooksHero = () => {
                       alt=""
                       aria-hidden="true"
                       draggable={false}
-                      className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-10 opacity-50"
+                      className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-10 opacity-20"
                     />
                     
                     {/* RED & WHITE GRADIENT OVERLAY */}
