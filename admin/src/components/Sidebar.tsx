@@ -59,15 +59,14 @@ export default function Sidebar({ theme, onThemeToggle, activeView, onViewChange
       >
         <div className="h-full flex flex-col p-6 space-y-8 overflow-y-auto">
           <div className="pt-4">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-                <LayoutDashboard className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h1 className={`text-xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>Admin</h1>
-                <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-gray-600'}`}>Panel</p>
-              </div>
-            </div>
+            {/* Black logo in light theme, turned white in dark theme */}
+            <img
+              src="/visitinglink-logo-black.png"
+              alt="VisitingLink"
+              className={`w-full max-w-[180px] h-auto max-h-14 object-contain object-left ${
+                theme === 'dark' ? 'brightness-0 invert' : ''
+              }`}
+            />
           </div>
 
           <nav className="space-y-2 flex-1">

@@ -2,7 +2,7 @@
  * API Configuration
  * Provides the backend API URL with proper fallbacks
  */
-const LOCALHOST_BACKEND_URL = 'http://localhost:5000/api';
+// const LOCALHOST_BACKEND_URL = 'http://localhost:5000/api';
 const RENDER_BACKEND_URL =
   "https://company-profile-portfolio-backend.onrender.com/api";
 

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, ArrowRight, MousePointer2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { getProjects } from "../services/api";
+import LottieLoader from "./LottieLoader";
 
 const BooksHero = () => {
   const router = useRouter();
@@ -83,9 +84,9 @@ const BooksHero = () => {
   if (loading) {
     return (
       <section className="relative min-h-screen bg-zinc-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto mb-4"></div>
-          <p className="text-zinc-600">Loading books...</p>
+        <div className="text-center flex flex-col items-center">
+          <LottieLoader className="w-48 h-48" />
+          <p className="text-zinc-600 mt-2">Loading books...</p>
         </div>
       </section>
     );

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter, useParams } from "next/navigation";
 import { getProjectById } from "../../services/api";
+import LottieLoader from "../../components/LottieLoader";
 
 const HTMLFlipBook = dynamic(() => import("react-pageflip"), {
   ssr: false,
@@ -399,7 +400,8 @@ function SingleBookView() {
             <div className="absolute -inset-[100%] bg-[radial-gradient(45%_50%_at_50%_50%,rgba(220,38,38,0.05)_0%,transparent_100%)] rotate-12 transform-gpu" />
           </div>
 
-          <div className="relative z-10">
+          <div className="relative z-10 flex flex-col items-center">
+            <LottieLoader className="w-44 h-44 mb-2" invert />
             <motion.h2
               animate={{ opacity: [0.3, 1, 0.3] }}
               transition={{ duration: 1.5, repeat: Infinity }}
