@@ -3,7 +3,8 @@
  * Provides the backend API URL with proper fallbacks
  */
 const LOCALHOST_BACKEND_URL = 'http://localhost:5000/api';
-const RENDER_BACKEND_URL = 'https://social-offer-backend.onrender.com/api';
+const RENDER_BACKEND_URL =
+  "https://company-profile-portfolio-backend.onrender.com/api";
 
 export const getApiUrl = () => {
   // Check if we're in the browser
