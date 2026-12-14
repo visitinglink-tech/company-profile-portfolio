@@ -2,7 +2,7 @@
  * API Configuration
  * Provides the backend API URL with proper fallbacks
  */
-// const LOCALHOST_BACKEND_URL = 'http://localhost:5000/api';
+const LOCALHOST_BACKEND_URL = 'http://localhost:5000/api';
 const RENDER_BACKEND_URL =
   "https://company-profile-portfolio-backend.onrender.com/api";
 
@@ -21,18 +21,17 @@ export const getApiUrl = () => {
       return process.env.NEXT_PUBLIC_API_URL;
     }
     
-    // PRIORITY 3: Production domains use deployed backend
-    if (hostname.includes('socialoffer.com') || hostname.includes('vercel.app')) {
-      return RENDER_BACKEND_URL;
-    }
-    
-    // PRIORITY 4: Default to localhost (shouldn't reach here in browser)
-    return LOCALHOST_BACKEND_URL;
+    // PRIORITY 3: Any other production/deployed domain uses deployed backend
+    return RENDER_BACKEND_URL;
   }
   
-  // Server-side: Check env var first, then default to localhost
+  // Server-side: Check env var first, then production/localhost default
   if (process.env.NEXT_PUBLIC_API_URL) {
     return process.env.NEXT_PUBLIC_API_URL;
+  }
+
+  if (process.env.NODE_ENV === 'production') {
+    return RENDER_BACKEND_URL;
   }
   
   return LOCALHOST_BACKEND_URL;

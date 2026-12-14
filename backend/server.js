@@ -21,6 +21,7 @@ app.use(
   cors({
     origin: [
       "https://visitinglink.shop",
+      "https://www.visitinglink.shop",
       "http://localhost:3000",
       "http://localhost:5173",
       "http://localhost:5174",
